@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwaua20jejd2"]
+
+[ext_resource type="PackedScene" uid="uid://cw4jn2sng0yse" path="res://Models/Animated-Low-Poly-Pistol-13c878dfb59000d5ccd7a9a9b5fd1ae3baefb2da/Animated-Low-Poly-Pistol-13c878dfb59000d5ccd7a9a9b5fd1ae3baefb2da/scene.gltf" id="1_36w3d"]
+
+[node name="Sketchfab_Scene" instance=ExtResource("1_36w3d")]
+
+[node name="Sketchfab_model" parent="." index="0"]
+transform = Transform3D(-2, 1.74846e-07, 0, 7.64274e-15, 8.74228e-08, 2, 1.74846e-07, 2, -8.74228e-08, 0, 0, 0)
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = "Pistol_IDLE"
+speed_scale = 2.0
+
+[node name="RayCast3D" type="RayCast3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.381788, 1.09356, -0.925692)
+target_position = Vector3(0, 0, -1)

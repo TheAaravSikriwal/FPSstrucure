@@ -1,0 +1,129 @@
+[gd_scene load_steps=12 format=3 uid="uid://mctu7yb28otr"]
+
+[ext_resource type="Script" uid="uid://ni5noordyx6h" path="res://Scenes/character_body_3d.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://bwaua20jejd2" path="res://Scenes/Rifle0.tscn" id="2_8gbba"]
+[ext_resource type="FontFile" uid="uid://ymgkwnhp6v2r" path="res://Models/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/fonts/connection_ii/ConnectionII.otf" id="3_8gbba"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_0xm2m")
+ambient_light_color = Color(1, 1, 1, 1)
+tonemap_mode = 2
+glow_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.794211, 0.638806, 0.539542, 1)
+fog_light_energy = 0.24
+fog_sun_scatter = 0.55
+fog_density = 1.0
+fog_sky_affect = 0.71
+fog_height_density = -0.568
+fog_depth_curve = 35.5064
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
+albedo_color = Color(0.134396, 0.295726, 0.118954, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
+size = Vector3(3, 7, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gbba"]
+size = Vector3(3, 7, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bo1nx"]
+points = PackedVector3Array(-0.125207, -0.532801, -0.480507, 0.0227831, 0.47607, 0.498884, 0.169713, 0.559144, 0.464172, 0.231051, -0.803591, 0.320455, 0.40741, 0.651043, -0.243523, -0.482789, 0.594843, 0.0822132, -0.362868, -0.682312, 0.289697, 0.469044, -0.654529, -0.0662713, -0.127444, 0.842701, -0.338103, -0.393435, -0.683942, -0.244717, 0.438255, 0.623309, 0.200849, 0.0841477, 0.977454, 0.114795, -0.0682023, -0.976458, -0.12927, 0.20055, -0.563129, -0.451454, -0.185527, 0.595453, -0.453475, -0.273363, 0.592268, 0.407754, -0.00693649, -0.476823, 0.49966, 0.375821, -0.588614, 0.316955, 0.111579, 0.563059, -0.481177, -0.41725, 0.527866, -0.270497, -0.484546, -0.596972, -0.0665097, -0.279747, 0.908561, 0.0533361, -0.250197, -0.880712, 0.205319, 0.263647, -0.902771, -0.127394, 0.293368, 0.871526, -0.157196, 0.373412, -0.526319, -0.328246, 0.499663, 0.476641, -0.00688856, 0.0531056, 0.875001, 0.324703, -0.154543, -0.590854, 0.465879, -0.0972799, -0.782358, -0.398188, -0.387649, -0.498171, 0.31565, -0.30068, -0.587995, -0.388901)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8gbba"]
+
+[node name="Main" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, -3.71323, 4.81021, -13.0538)
+light_energy = 2.089
+light_volumetric_fog_energy = 8.446
+shadow_enabled = true
+sky_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_h2yge")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.263053, -0.213797, -7.42423)
+use_collision = true
+size = Vector3(30.9805, 0.536011, 29.0561)
+material = SubResource("StandardMaterial3D_8gbba")
+
+[node name="target" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="target"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.2392)
+mesh = SubResource("BoxMesh_bo1nx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="target"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0012207, -12.2195)
+shape = SubResource("BoxShape3D_8gbba")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.29616, 0)
+script = ExtResource("1_bo1nx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0369474, 1.11427, -0.203099)
+shape = SubResource("ConvexPolygonShape3D_bo1nx")
+
+[node name="Model" type="MeshInstance3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0556489, 1.00931, -0.197883)
+mesh = SubResource("CapsuleMesh_8gbba")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody3D"]
+
+[node name="MiniViewportContainer" type="SubViewportContainer" parent="CharacterBody3D/CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.968
+anchor_top = 0.066
+anchor_right = 0.968
+anchor_bottom = 0.066
+offset_left = -200.136
+offset_top = 0.231998
+offset_right = -0.136108
+offset_bottom = 150.232
+grow_horizontal = 0
+
+[node name="MiniViewport" type="SubViewport" parent="CharacterBody3D/CanvasLayer/MiniViewportContainer"]
+handle_input_locally = false
+size = Vector2i(200, 150)
+render_target_update_mode = 4
+
+[node name="MiniCamera3D" type="Camera3D" parent="CharacterBody3D/CanvasLayer/MiniViewportContainer/MiniViewport"]
+transform = Transform3D(-0.481337, -0.179054, 0.858053, 0.0230847, 0.975985, 0.216613, -0.876232, 0.124072, -0.465644, 1.55195, 6.93931, -1.81359)
+
+[node name="Head" type="Node3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00389528, 1.51235, -0.0360794)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00383186, 0.0440158, -0.734664)
+
+[node name="Rifle" parent="CharacterBody3D/Head/Camera3D" instance=ExtResource("2_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.13534, -0.239524)
+
+[node name="Label3D" type="Label3D" parent="CharacterBody3D/Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89621, -0.40661, -0.945974)
+billboard = 1
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(1, 1, 1, 1)
+font = ExtResource("3_8gbba")
+font_size = 20
+outline_size = 0
+
+[node name="ReloadBar3D" type="Label3D" parent="CharacterBody3D/Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.20096, -0.21833, -0.946)
+billboard = 1
+modulate = Color(0, 0, 0, 1)
+font_size = 8
+outline_size = 0
